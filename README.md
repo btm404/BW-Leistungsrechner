@@ -51,7 +51,7 @@ Fassung abweichen.
 
 - Eine einzige HTML-Datei, reines HTML/CSS/JavaScript, keine Frameworks.
 - Vollständig offline lauffähig.
-- `index.html` ist minifiziert (Auslieferungsfassung).
+- `index.html` ist minifiziert.
 
 ---
 

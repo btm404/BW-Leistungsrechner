@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0D0F0C">
+<title>Bundeswehr Leistungsrechner · BFT · Cooper · DSA</title>
+<style>:root{--field:#151813;--field-2:#0C0E0A;--panel:#1C201A;--panel-2:#262B23;--line:#353A2F;--line-2:#474E3E;--line-3:#5A6350;--ink:#E4E6DD;--ink-dim:#A0A796;--ink-mute:#69705F;--khaki:#C7B48E;--khaki-dk:#9A895F;--g1:#6FA85C;--g2:#9CB552;--am:#CBA23F;--or:#C67D3A;--rd:#BE4636;--bronze:#C08552;--silber:#AEB4B8;--gold:#E0B44A;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--cond:"Arial Narrow","Roboto Condensed",var(--sans);--mono:ui-monospace,"SF Mono","SFMono-Regular","Cascadia Mono",Menlo,Consolas,"Roboto Mono",monospace}*{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%}body{font-family:var(--sans);background:var(--field-2);color:var(--ink);line-height:1.45;padding:14px;min-height:100vh;min-height:100dvh;display:flex;justify-content:center;background-image:linear-gradient(var(--field-2) 0 0),repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,255,255,.012) 22px 23px)}.app{width:100%;max-width:540px}.head{border:1px solid var(--line-2);background:var(--panel);padding:18px 18px 16px;text-align:center}.kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--khaki);text-transform:uppercase;margin-bottom:9px}.kicker::before,.kicker::after{content:"";width:22px;height:1px;background:var(--khaki-dk);opacity:.7}.head h1{font-family:var(--cond);font-stretch:condensed;text-transform:uppercase;letter-spacing:.06em;font-size:26px;font-weight:800;line-height:1}.credit{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--ink-mute);text-transform:uppercase;margin-top:9px}.person{border:1px solid var(--line-2);border-top:none;background:var(--panel);padding:14px 18px;display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}.person .age{flex:0 0 88px}.person label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:6px}input[type=text]{width:100%;background:var(--field);border:1px solid var(--line-2);color:var(--ink);font-family:var(--mono);font-size:17px;font-weight:600;padding:10px 11px;border-radius:0;text-align:center;-moz-appearance:textfield}input::placeholder{color:var(--ink-mute);font-weight:500}input:focus{outline:none;border-color:var(--khaki);box-shadow:inset 0 0 0 1px var(--khaki)}.seg-wrap{flex:1 1 170px;min-width:160px}.seg{display:flex;background:var(--field);border:1px solid var(--line-2);padding:2px;gap:2px}.seg button{flex:1;background:transparent;border:none;cursor:pointer;color:var(--ink-dim);font-family:var(--cond);font-stretch:condensed;text-transform:uppercase;letter-spacing:.06em;font-size:14px;font-weight:700;padding:9px 6px}.seg button.on{background:var(--khaki);color:#1A1D15}.seg button:focus-visible{outline:2px solid var(--khaki);outline-offset:1px}.tabs{display:flex;border:1px solid var(--line-2);border-top:none;background:var(--field-2)}.tabs button{flex:1;background:transparent;border:none;border-right:1px solid var(--line-2);cursor:pointer;color:var(--ink-mute);font-family:var(--cond);font-stretch:condensed;text-transform:uppercase;letter-spacing:.08em;font-size:15px;font-weight:700;padding:13px 4px;position:relative;transition:color .12s,background .12s}.tabs button:last-child{border-right:none}.tabs button.on{color:var(--khaki);background:var(--panel)}.tabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--khaki)}.tabs button:focus-visible{outline:2px solid var(--khaki);outline-offset:-3px}.mod{display:none}.mod.on{display:block}.mhead{border:1px solid var(--line-2);border-top:none;background:var(--panel);padding:15px 18px 13px}.mhead .mk{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--khaki-dk);text-transform:uppercase;margin-bottom:5px}.mhead h2{font-family:var(--cond);font-stretch:condensed;text-transform:uppercase;letter-spacing:.04em;font-size:26px;font-weight:800;line-height:1}.mhead .msub{color:var(--ink-dim);font-size:12px;margin-top:7px}.sect{border:1px solid var(--line-2);border-top:none;background:var(--panel);padding:16px 18px}.lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--ink-mute);text-transform:uppercase;margin-bottom:12px}.lbl::before{content:"[ "}.lbl::after{content:" ]"}.disc{padding:15px 0;border-top:1px solid var(--line)}.disc:first-of-type{border-top:none;padding-top:2px}.disc-top{display:flex;align-items:center;gap:11px;margin-bottom:11px}.num{font-family:var(--mono);font-size:11px;color:var(--khaki-dk);border:1px solid var(--line-2);padding:2px 6px;letter-spacing:.05em}.disc-name{flex:1}.disc-name .n{font-family:var(--cond);font-stretch:condensed;text-transform:uppercase;letter-spacing:.03em;font-size:16px;font-weight:700}.disc-name .mn{font-size:10.5px;color:var(--ink-mute);font-family:var(--mono);letter-spacing:.02em}.in-group{display:flex;align-items:center;gap:6px}.in-group input[type=text]{width:78px;font-size:16px;padding:8px 6px}.in-group .unit{font-family:var(--mono);font-size:10px;color:var(--ink-dim);letter-spacing:.06em}.in-group .colon{font-family:var(--mono);font-size:16px;color:var(--ink-mute);font-weight:700}.in-group input.time{width:50px}.gauge{margin-top:3px}.track{position:relative;height:9px;background:var(--field-2);border:1px solid var(--line);overflow:hidden}.fill{position:absolute;top:0;left:0;bottom:0;width:0%;background:var(--ink-mute);transition:width .3s,background .3s}.tick{position:absolute;top:-1px;bottom:-1px;width:1px;background:var(--line-2);z-index:2}.scale-lbls{display:flex;justify-content:space-between;margin-top:4px}.scale-lbls span{font-family:var(--mono);font-size:8.5px;color:var(--ink-mute)}.disc-out{display:flex;align-items:baseline;gap:8px;margin-top:9px;flex-wrap:wrap}.pts{font-family:var(--mono);font-size:19px;font-weight:700}.pts .u{font-size:10px;color:var(--ink-mute);font-weight:500;margin-left:2px}.badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;font-weight:700;color:#15180F}.adj{font-family:var(--mono);font-size:9.5px;color:var(--khaki-dk);letter-spacing:.05em}.disc.fail .fill{background:var(--rd)!important}.result{border:1px solid var(--line-2);border-top:none;background:var(--field);padding:18px}.res-status{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line-2);background:var(--panel);margin-bottom:14px}.dot{width:11px;height:11px;background:var(--ink-mute);flex:0 0 auto}.res-status.pass .dot{background:var(--g1)}.res-status.fail-status .dot{background:var(--rd)}.res-status .st-main{font-family:var(--cond);font-stretch:condensed;text-transform:uppercase;letter-spacing:.05em;font-size:18px;font-weight:800}.res-status .st-sub{font-size:11px;color:var(--ink-dim);margin-top:1px}.totals{display:flex;gap:10px}.tot{flex:1;background:var(--panel);border:1px solid var(--line-2);padding:13px 11px;text-align:center}.tot .k{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--ink-mute);text-transform:uppercase;margin-bottom:6px}.tot .v{font-family:var(--mono);font-size:27px;font-weight:700;line-height:1}.tot .vsub{font-size:10px;color:var(--ink-dim);margin-top:5px}.tot.hl .v{color:var(--khaki)}.foot{border:1px solid var(--line-2);border-top:none;background:var(--panel);padding:15px 18px}.reset{background:none;border:1px solid var(--line-2);color:var(--ink-dim);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;cursor:pointer}.reset:hover{border-color:var(--khaki);color:var(--ink)}.reset:focus-visible{outline:2px solid var(--khaki);outline-offset:1px}.note-legal{font-size:11px;color:var(--ink-dim);line-height:1.55;margin-top:13px}.note-legal b{color:var(--ink);font-weight:600}.note-legal .warn{color:var(--khaki);font-weight:600}.note-legal + .note-legal{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}@media (max-width:410px){body{padding:8px}.brand h1{font-size:20px}.totals{flex-direction:column}.tabs button{font-size:13px;letter-spacing:.04em}}@media (prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+</head>
+<body>
+<div class="app">
+<div class="head">
+<div class="kicker">Bundeswehr</div>
+<h1>Leistungsrechner</h1>
+<div class="credit">by tangomike</div>
+</div>
+<div class="person">
+<div class="age">
+<label for="age">Alter</label>
+<input type="text" id="age" inputmode="numeric" placeholder="—" autocomplete="off">
+</div>
+<div class="seg-wrap">
+<label>Geschlecht</label>
+<div class="seg" role="group" aria-label="Geschlecht">
+<button type="button" data-sex="m" class="on" aria-pressed="true">männlich</button>
+<button type="button" data-sex="w" aria-pressed="false">weiblich</button>
+</div>
+</div>
+</div>
+<div class="tabs" role="tablist">
+<button type="button" class="tab on" data-tab="bft" role="tab" aria-selected="true">BFT</button>
+<button type="button" class="tab" data-tab="cooper" role="tab" aria-selected="false">Cooper</button>
+<button type="button" class="tab" data-tab="dsa" role="tab" aria-selected="false">Sportabz.</button>
+</div>
+<div class="mod on" id="mod-bft">
+<div class="mhead">
+<div class="mk">Individuelle Grundfertigkeiten</div>
+<h2>Basis-Fitness-Test</h2>
+<div class="msub">Mindestleistungen: Pendellauf 60&nbsp;s · Klimmhang 5&nbsp;s · 1000&nbsp;m 6:30&nbsp;min. Zuschläge für Frauen und ab 36&nbsp;J. wirken nur auf die Punkte.</div>
+</div>
+<div class="sect">
+<div class="lbl">Leistungen</div>
+<div class="disc" data-disc="sprint">
+<div class="disc-top">
+<span class="num">01</span>
+<div class="disc-name"><div class="n">Pendellauf</div><div class="mn">11 × 10 m · min. 60,0 s</div></div>
+<div class="in-group"><input type="text" class="val" inputmode="decimal" placeholder="0,0" autocomplete="off" aria-label="Pendellauf Sekunden"><span class="unit">SEK</span></div>
+</div>
+<div class="gauge"><div class="track"><div class="fill"></div><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><span class="tick" style="left:75%"></span></div>
+<div class="scale-lbls"><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span></div></div>
+<div class="disc-out"><span class="pts">—</span><span class="badge" hidden></span><span class="adj" hidden></span></div>
+</div>
+<div class="disc" data-disc="hang">
+<div class="disc-top">
+<span class="num">02</span>
+<div class="disc-name"><div class="n">Klimmhang</div><div class="mn">Beugehang · min. 5 s</div></div>
+<div class="in-group"><input type="text" class="val" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Klimmhang Sekunden"><span class="unit">SEK</span></div>
+</div>
+<div class="gauge"><div class="track"><div class="fill"></div><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><span class="tick" style="left:75%"></span></div>
+<div class="scale-lbls"><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span></div></div>
+<div class="disc-out"><span class="pts">—</span><span class="badge" hidden></span><span class="adj" hidden></span></div>
+</div>
+<div class="disc" data-disc="run">
+<div class="disc-top">
+<span class="num">03</span>
+<div class="disc-name"><div class="n">1000-m-Lauf</div><div class="mn">min. 6:30 min</div></div>
+<div class="in-group"><input type="text" class="min-in time" inputmode="numeric" placeholder="0" autocomplete="off" aria-label="1000m Minuten"><span class="colon">:</span><input type="text" class="sec-in time" inputmode="numeric" placeholder="00" autocomplete="off" aria-label="1000m Sekunden"><span class="unit">MIN</span></div>
+</div>
+<div class="gauge"><div class="track"><div class="fill"></div><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><span class="tick" style="left:75%"></span></div>
+<div class="scale-lbls"><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span></div></div>
+<div class="disc-out"><span class="pts">—</span><span class="badge" hidden></span><span class="adj" hidden></span></div>
+</div>
+</div>
+<div class="result">
+<div class="res-status" id="bft-status">
+<span class="dot"></span>
+<div><div class="st-main" id="bft-main">Werte eingeben</div><div class="st-sub" id="bft-sub">Alter und alle drei Disziplinen ausfüllen.</div></div>
+</div>
+<div class="totals">
+<div class="tot"><div class="k">Gesamt</div><div class="v" id="bft-pts">—</div><div class="vsub">Punkte (Ø)</div></div>
+<div class="tot hl"><div class="k">Note</div><div class="v" id="bft-note">—</div><div class="vsub" id="bft-word">&nbsp;</div></div>
+</div>
+</div>
+</div>
+<div class="mod" id="mod-cooper">
+<div class="mhead">
+<div class="mk">12-Minuten-Lauf</div>
+<h2>Cooper-Test</h2>
+<div class="msub">Gelaufene Distanz in 12 Minuten eingeben. Bewertung wahlweise nach internationaler Norm oder historischem Bundeswehr-PFT.</div>
+</div>
+<div class="sect">
+<div class="lbl">Maßstab</div>
+<div class="seg" id="cooper-mode" role="group" aria-label="Maßstab" style="margin-bottom:16px">
+<button type="button" data-mode="intl" class="on">International</button>
+<button type="button" data-mode="pft">Bundeswehr PFT</button>
+</div>
+<div class="disc" data-disc="cooper" style="border-top:none;padding-top:0">
+<div class="disc-top">
+<span class="num">▸</span>
+<div class="disc-name"><div class="n">Laufdistanz</div><div class="mn" id="cooper-hint">in 12 Minuten</div></div>
+<div class="in-group"><input type="text" id="cooper-dist" inputmode="numeric" placeholder="0" autocomplete="off" aria-label="Distanz Meter"><span class="unit">METER</span></div>
+</div>
+</div>
+</div>
+<div class="result">
+<div class="res-status" id="cooper-status">
+<span class="dot"></span>
+<div><div class="st-main" id="cooper-main">Distanz eingeben</div><div class="st-sub" id="cooper-sub">Alter, Geschlecht und Distanz erforderlich.</div></div>
+</div>
+<div class="totals">
+<div class="tot hl"><div class="k" id="cooper-k1">Bewertung</div><div class="v" id="cooper-cat" style="font-size:19px">—</div><div class="vsub" id="cooper-catsub">&nbsp;</div></div>
+<div class="tot"><div class="k">VO₂max (geschätzt)</div><div class="v" id="cooper-vo2">—</div><div class="vsub">ml/kg/min</div></div>
+</div>
+<p class="note-legal" id="cooper-note" style="margin-top:14px"></p>
+</div>
+</div>
+<div class="mod" id="mod-dsa">
+<div class="mhead">
+<div class="mk">Deutscher Olympischer Sportbund</div>
+<h2>Sportabzeichen</h2>
+<div class="msub">Aus jeder der vier Gruppen eine Disziplin wählen und die Leistung eintragen. Ausgelegt für Erwachsene 18–54 Jahre.</div>
+</div>
+<div class="sect" id="dsa-groups"></div>
+<div class="sect">
+<div class="lbl">Schwimmnachweis</div>
+<label style="display:flex; align-items:flex-start; gap:11px; cursor:pointer; font-size:13px; color:var(--ink-dim)">
+<input type="checkbox" id="dsa-swim" style="width:20px;height:20px;flex:0 0 auto;margin-top:1px;accent-color:var(--khaki)">
+<span>Schwimmnachweis erbracht (z. B. 200 m in ≤ 11 min, 15 min Dauerschwimmen, gültiges Schwimmabzeichen oder eine Schwimmdisziplin oben). Für Erwachsene 5 Jahre gültig – Pflicht für die Verleihung.</span>
+</label>
+</div>
+<div class="result">
+<div class="res-status" id="dsa-status">
+<span class="dot"></span>
+<div><div class="st-main" id="dsa-main">Disziplinen wählen</div><div class="st-sub" id="dsa-sub">Je Gruppe eine Disziplin und Leistung eintragen.</div></div>
+</div>
+<div class="totals">
+<div class="tot"><div class="k">Punkte</div><div class="v" id="dsa-pts">—</div><div class="vsub">von 12 (4×1–3)</div></div>
+<div class="tot hl"><div class="k">Abzeichen</div><div class="v" id="dsa-medal" style="font-size:20px">—</div><div class="vsub" id="dsa-medalsub">&nbsp;</div></div>
+</div>
+</div>
+</div>
+<div class="foot">
+<button type="button" class="reset" id="reset">Zurücksetzen</button>
+<p class="note-legal">
+<span class="warn">© 2026 tangomike. Alle Rechte vorbehalten.</span> Nutzung nur über diese Seite gestattet — Kopieren, Verändern, Weiterverbreiten oder Hosten an anderer Stelle ist ohne schriftliche Genehmigung untersagt.
+</p>
+<p class="note-legal" id="foot-note"></p>
+</div>
+</div>
+<script>
+(function(){
+"use strict";
+var DSA_AGES = [[18,19],[20,24],[25,29],[30,34],[35,39],[40,44],[45,49],[50,54]];
+var DSA = {
+ausdauer:{ label:"Ausdauer", disc:[
+{id:"l3000", name:"3.000 m Lauf", type:"time", note:"3.000 m auf der Bahn",
+m:[["17:50","15:50","13:50"],["17:20","15:20","13:20"],["17:40","15:40","13:40"],["18:30","16:30","14:30"],["19:50","17:20","15:00"],["21:00","18:30","15:50"],["22:10","19:30","16:30"],["23:20","20:20","17:20"]],
+w:[["20:50","18:50","16:50"],["20:20","18:20","16:20"],["20:40","18:40","16:40"],["21:30","19:30","17:30"],["22:00","20:00","18:00"],["22:50","20:40","18:30"],["23:50","21:30","18:50"],["24:50","22:10","19:10"]]},
+{id:"l10k", name:"10 km Lauf", type:"time", note:"10 km",
+m:[["63:20","57:20","51:20"],["62:30","56:30","50:00"],["66:00","59:20","52:00"],["69:40","61:10","54:50"],["74:10","65:30","56:50"],["78:50","69:30","60:10"],["83:40","73:10","63:30"],["88:20","76:40","65:30"]],
+w:[["84:40","78:40","72:40"],["83:30","76:50","71:30"],["83:30","76:50","71:00"],["84:10","78:00","71:20"],["87:40","79:30","71:30"],["91:20","81:20","71:40"],["95:20","83:10","72:50"],["97:40","85:30","74:00"]]},
+{id:"rad20", name:"20 km Radfahren", type:"time", note:"20 km",
+m:[["47:00","42:30","38:30"],["46:30","42:00","37:30"],["50:00","44:30","39:00"],["53:30","47:00","40:30"],["58:00","50:00","41:30"],["63:00","52:00","43:30"],["66:00","55:00","45:00"],["68:30","57:00","46:30"]],
+w:[["57:30","52:00","46:30"],["57:00","51:30","45:30"],["56:00","50:30","45:00"],["57:00","51:30","45:30"],["60:00","53:00","47:00"],["64:00","55:30","49:30"],["67:00","58:30","51:30"],["69:00","61:00","53:30"]]},
+{id:"schwA", name:"Ausdauerschwimmen", type:"time", note:"800 m (bis 49 J.) · 400 m (50–54 J.)",
+m:[["22:35","19:50","17:00"],["22:10","19:30","16:25"],["23:10","20:00","17:00"],["25:45","21:30","18:00"],["28:50","24:00","19:15"],["32:25","26:25","20:25"],["34:30","27:50","20:40"],["17:25","14:20","10:45"]],
+w:[["24:00","21:10","18:25"],["23:35","20:50","18:00"],["25:30","21:05","18:40"],["28:50","23:40","19:30"],["32:00","25:35","20:20"],["34:00","27:40","21:20"],["35:20","29:00","21:30"],["18:00","15:00","11:30"]]}
+]},
+kraft:{ label:"Kraft", disc:[
+{id:"medball", name:"Medizinball 2 kg", type:"dist", note:"Stoß, Weite in m",
+m:[[11.00,13.00,14.00],[11.00,13.50,14.50],[10.50,13.00,14.50],[10.00,13.00,14.00],[9.50,12.50,14.00],[9.00,12.00,13.50],[8.00,11.50,13.50],[7.50,11.00,13.00]],
+w:[[8.00,9.00,10.00],[8.00,9.00,10.00],[8.00,9.00,10.00],[7.50,8.50,9.50],[7.00,8.50,9.50],[6.50,8.50,9.50],[6.00,8.50,9.50],[5.50,7.50,9.00]]},
+{id:"kugel", name:"Kugelstoßen", type:"dist", note:"♂ 6 kg (bis 39) / 7,26 kg (40–49) / 6 kg (50–54) · ♀ 4 kg (bis 49) / 3 kg (50–54)",
+m:[[7.75,8.25,8.75],[7.75,8.50,9.00],[7.50,8.25,8.75],[7.00,7.75,8.25],[6.75,7.25,8.00],[6.25,7.00,7.75],[6.00,6.75,7.50],[6.25,7.00,8.00]],
+w:[[6.50,7.00,7.50],[6.50,7.00,7.50],[6.50,7.00,7.50],[6.25,6.75,7.25],[6.00,6.50,7.00],[5.50,6.00,6.50],[5.25,5.75,6.25],[5.25,6.00,7.00]]},
+{id:"standweit", name:"Standweitsprung", type:"dist", note:"Weite in m",
+m:[[2.10,2.30,2.50],[2.10,2.30,2.50],[2.05,2.25,2.45],[1.85,2.10,2.35],[1.65,1.95,2.25],[1.55,1.85,2.15],[1.45,1.75,2.05],[1.40,1.70,2.00]],
+w:[[1.65,1.85,2.05],[1.60,1.80,2.00],[1.50,1.70,1.95],[1.35,1.60,1.85],[1.25,1.50,1.80],[1.15,1.40,1.65],[1.10,1.35,1.60],[1.00,1.30,1.55]]}
+]},
+schnell:{ label:"Schnelligkeit", disc:[
+{id:"lauf100", name:"Sprint Lauf", type:"sec", note:"100 m (bis 39 J.) · 50 m (ab 40 J.)",
+m:[[16.0,14.6,13.2],[15.8,14.4,13.0],[16.3,14.8,13.3],[16.8,15.1,13.6],[17.6,15.9,14.2],[9.6,8.7,7.7],[10.0,8.9,7.9],[10.3,9.1,8.2]],
+w:[[18.2,16.5,15.3],[18.5,16.8,15.6],[18.9,17.2,16.0],[19.6,17.8,16.4],[20.4,18.6,17.0],[11.0,9.9,8.8],[11.5,10.3,9.1],[11.9,10.7,9.5]]},
+{id:"schw25", name:"25 m Schwimmen", type:"sec", note:"25 m, Zeit in s",
+m:[[28.0,23.0,17.5],[27.0,22.0,15.5],[29.0,23.0,16.5],[31.5,24.0,17.0],[35.0,26.5,18.5],[38.5,29.5,19.0],[42.0,32.5,20.5],[45.0,35.0,23.0]],
+w:[[29.5,24.0,18.5],[29.0,24.0,18.5],[30.0,25.0,19.5],[32.5,26.5,21.0],[36.0,29.0,22.0],[40.0,31.5,23.5],[44.0,35.0,25.0],[48.0,39.0,28.0]]},
+{id:"rad200", name:"200 m Radfahren", type:"sec", note:"fliegender Start, Zeit in s",
+m:[[20.5,18.0,15.5],[20.0,17.5,15.0],[21.0,18.0,15.0],[22.5,18.5,15.0],[24.0,20.0,15.5],[26.5,21.5,16.5],[28.5,23.0,17.0],[30.0,24.0,18.0]],
+w:[[24.0,22.0,19.5],[24.5,22.0,19.5],[25.0,22.5,20.0],[26.0,23.5,21.5],[27.5,24.5,22.0],[29.0,25.5,22.5],[30.5,27.0,23.0],[32.0,28.0,23.5]]}
+]},
+koord:{ label:"Koordination", disc:[
+{id:"hoch", name:"Hochsprung", type:"dist", note:"Höhe in m",
+m:[[1.30,1.40,1.50],[1.35,1.45,1.55],[1.30,1.40,1.50],[1.30,1.40,1.50],[1.25,1.35,1.45],[1.20,1.30,1.40],[1.15,1.25,1.35],[1.05,1.15,1.25]],
+w:[[1.10,1.20,1.30],[1.10,1.20,1.30],[1.05,1.15,1.25],[1.00,1.10,1.20],[0.95,1.05,1.15],[0.90,1.00,1.10],[0.90,1.00,1.10],[0.85,0.95,1.05]]},
+{id:"weit", name:"Weitsprung", type:"dist", note:"Weite in m",
+m:[[4.50,4.80,5.10],[4.40,4.70,5.00],[4.30,4.60,4.90],[4.20,4.50,4.80],[4.10,4.40,4.70],[3.90,4.30,4.60],[3.70,4.10,4.50],[3.60,4.00,4.40]],
+w:[[3.40,3.70,4.00],[3.40,3.70,4.00],[3.30,3.60,3.90],[3.20,3.50,3.80],[3.10,3.40,3.70],[3.00,3.30,3.60],[2.80,3.20,3.50],[2.60,3.00,3.40]]},
+{id:"schleuder", name:"Schleuderball 1 kg", type:"dist", note:"Weite in m",
+m:[[31.50,36.00,40.50],[33.00,38.00,42.00],[32.50,37.50,41.50],[30.00,35.00,40.00],[28.50,33.50,38.50],[28.00,33.00,38.00],[27.00,32.00,37.50],[25.50,31.00,36.50]],
+w:[[23.50,26.50,29.00],[24.00,27.00,29.50],[24.00,27.00,29.50],[22.00,25.00,27.50],[21.00,24.00,26.50],[19.50,22.50,25.00],[18.50,21.50,24.00],[16.50,20.00,23.00]]}
+]}
+};
+var COOPER_AGES_M = [[13,14],[15,16],[17,19],[20,29],[30,39],[40,49],[50,200]];
+var COOPER_M = [
+[2700,2400,2200,2100],[2800,2500,2300,2200],[3000,2700,2500,2300],
+[2800,2400,2200,1600],[2700,2300,1900,1500],[2500,2100,1700,1400],[2400,2000,1600,1300]
+];
+var COOPER_W = [
+[2000,1900,1600,1500],[2100,2000,1700,1600],[2300,2100,1800,1700],
+[2700,2200,1800,1500],[2500,2000,1700,1400],[2300,1900,1500,1200],[2200,1700,1400,1100]
+];
+var COOPER_CATS = [
+{t:"Sehr gut", c:"--g1"},{t:"Überdurchschnittl.", c:"--g2"},
+{t:"Durchschnittlich", c:"--am"},{t:"Unterdurchschnittl.", c:"--or"},{t:"Schwach", c:"--rd"}
+];
+var PFT_AGES = [[0,24],[25,29],[30,34],[35,39]];
+var PFT_M = [
+[2851,2676,2526,2126,1901,1751],[2801,2601,2451,2076,1851,1701],
+[2701,2526,2401,2026,1801,1651],[2626,2476,2326,1951,1751,1601]
+];
+var PFT_W = [
+[2201,2076,1951,1651,1476,1351],[2151,2001,1876,1601,1426,1301],
+[2076,1951,1851,1551,1376,1276],[2026,1901,1801,1501,1351,1226]
+];
+window.__BWDATA = {DSA:DSA,DSA_AGES:DSA_AGES,COOPER_AGES_M:COOPER_AGES_M,COOPER_M:COOPER_M,COOPER_W:COOPER_W,COOPER_CATS:COOPER_CATS,PFT_AGES:PFT_AGES,PFT_M:PFT_M,PFT_W:PFT_W};
+})();
+</script>
+<style>.dsa-grp{padding:15px 0;border-top:1px solid var(--line)}.dsa-grp:first-child{border-top:none;padding-top:0}.dsa-gl{display:flex;align-items:center;gap:8px;margin-bottom:9px}.dsa-gl .gtag{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--khaki-dk)}.dsa-gl .gres{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;font-weight:700;color:#15180F}select.dsa-sel{width:100%;background-color:var(--field);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23C7B48E' stroke-width='1.7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;border:1px solid var(--line-2);color:var(--ink);font-family:var(--sans);font-size:14px;padding:10px 34px 10px 11px;border-radius:0;margin-bottom:10px;-webkit-appearance:none;appearance:none}select.dsa-sel:focus{outline:none;border-color:var(--khaki);box-shadow:inset 0 0 0 1px var(--khaki)}.dsa-in{display:flex;align-items:center;gap:9px}.dsa-in .dhint{font-size:10.5px;color:var(--ink-mute);font-family:var(--mono);flex:1;line-height:1.4}.dsa-in input[type=text]{width:76px;font-size:16px;padding:8px 6px}.dsa-in input.time{width:48px}.dsa-in .unit{font-family:var(--mono);font-size:10px;color:var(--ink-dim);letter-spacing:.05em}.dsa-in .colon{font-family:var(--mono);font-size:16px;color:var(--ink-mute);font-weight:700}</style>
+<script>
+(function(){
+"use strict";
+var D = window.__BWDATA;
+var sex = "m", tab = "bft", cooperMode = "intl";
+function cssv(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function parseNum(raw){
+var s=(raw||"").toString().trim().replace(/[€%\s]/g,"");
+if(s==="") return NaN;
+var hasDot=s.indexOf(".")>=0, hasC=s.indexOf(",")>=0;
+if(hasDot&&hasC){ if(s.lastIndexOf(",")>s.lastIndexOf(".")) s=s.replace(/\./g,"").replace(",","."); else s=s.replace(/,/g,""); }
+else if(hasC){ s=s.replace(/\./g,"").replace(",","."); }
+else { var d=(s.match(/\./g)||[]).length; if(d>1) s=s.replace(/\./g,""); else if(/^\d+\.\d{3}$/.test(s)) s=s.replace(".",""); }
+var n=parseFloat(s); return isFinite(n)?n:NaN;
+}
+function t2s(str){ var p=(""+str).split(":"); return parseInt(p[0],10)*60 + parseInt(p[1],10); }
+function fmtT(sec){ var m=Math.floor(sec/60), s=Math.round(sec%60); return m+":"+(s<10?"0":"")+s; }
+function getAge(){ return parseNum(document.getElementById("age").value); }
+function idxOf(age, ages){ for(var i=0;i<ages.length;i++){ if(age>=ages[i][0] && age<=ages[i][1]) return i; } return -1; }
+function bftGrade(p){
+if(p>=400) return {t:"sehr gut", c:"--g1"};
+if(p>=300) return {t:"gut", c:"--g2"};
+if(p>=200) return {t:"befriedigend", c:"--am"};
+if(p>=100) return {t:"ausreichend", c:"--or"};
+return {t:"verfehlt", c:"--rd"};
+}
+function bftAgeF(age){ return (isFinite(age)&&age>35)?(age-35)*0.005:0; }
+function bftSexF(disc){ if(sex!=="w") return 0; return disc==="hang"?0.40:0.15; }
+function bftCompute(disc, raw, age){
+var base, passed;
+if(disc==="sprint"){ base=1000-15*raw; passed=raw<=60; }
+else if(disc==="hang"){ base=75+5*raw; passed=raw>=5; }
+else { base=100+(390-raw)/0.55; passed=raw<=390; }
+var aF=bftAgeF(age), sF=bftSexF(disc);
+return {base:base, pts:base+base*aF+base*sF, passed:passed, aF:aF, sF:sF};
+}
+function renderBFT(){
+var age=getAge();
+var discs=document.querySelectorAll("#mod-bft .disc");
+var allFilled=true, anyFail=false, sum=0, cnt=0;
+discs.forEach(function(block){
+var disc=block.dataset.disc;
+var fill=block.querySelector(".fill"), ptsEl=block.querySelector(".pts");
+var badge=block.querySelector(".badge"), adj=block.querySelector(".adj");
+var raw=NaN;
+if(disc==="run"){
+var m=parseNum(block.querySelector(".min-in").value), s=parseNum(block.querySelector(".sec-in").value);
+if(isNaN(m)&&isNaN(s)) raw=NaN; else raw=(isNaN(m)?0:m)*60+(isNaN(s)?0:s);
+} else raw=parseNum(block.querySelector(".val").value);
+if(isNaN(raw) || isNaN(age)){
+allFilled=false; block.classList.remove("fail");
+fill.style.width="0%"; fill.style.background=cssv("--ink-mute");
+ptsEl.textContent="—"; badge.hidden=true; adj.hidden=true; return;
+}
+var r=bftCompute(disc,raw,age), g=bftGrade(r.pts);
+cnt++; sum+=r.pts;
+if(!r.passed){ anyFail=true; block.classList.add("fail"); } else block.classList.remove("fail");
+var pct=Math.max(0,Math.min(100,(r.pts-100)/400*100));
+fill.style.width=(r.passed?pct:0)+"%"; fill.style.background=r.passed?cssv(g.c):cssv("--rd");
+ptsEl.innerHTML=Math.round(r.pts)+'<span class="u">PKT</span>'; ptsEl.style.color=cssv("--ink");
+badge.hidden=false;
+if(!r.passed){ badge.textContent="Mindestleistung verfehlt"; badge.style.background=cssv("--rd"); badge.style.color="#fff"; }
+else { badge.textContent=g.t; badge.style.background=cssv(g.c); badge.style.color="#15180F"; }
+var tags=[]; if(r.sF>0) tags.push("+"+Math.round(r.sF*100)+"%"); if(r.aF>0) tags.push("+"+(r.aF*100).toFixed(1).replace(".",",")+"% Alter");
+if(tags.length){ adj.hidden=false; adj.textContent="Basis "+Math.round(r.base)+" · "+tags.join(" · "); } else adj.hidden=true;
+});
+var st=document.getElementById("bft-status");
+st.classList.remove("pass","fail-status");
+if(!allFilled){ document.getElementById("bft-main").textContent="Werte eingeben"; document.getElementById("bft-sub").textContent="Alter und alle drei Disziplinen ausfüllen."; document.getElementById("bft-pts").textContent="—"; document.getElementById("bft-note").textContent="—"; document.getElementById("bft-word").innerHTML="&nbsp;"; return; }
+var avg=sum/cnt;
+if(anyFail){ st.classList.add("fail-status"); document.getElementById("bft-main").textContent="Nicht bestanden"; document.getElementById("bft-sub").textContent="Eine Mindestleistung verfehlt — gesamter BFT nicht bestanden."; document.getElementById("bft-pts").textContent=Math.round(avg); document.getElementById("bft-note").textContent="—"; document.getElementById("bft-word").textContent="kein Bestehen"; return; }
+var note=4.49-(avg-100)*0.01; if(note<1) note=1;
+st.classList.add("pass"); document.getElementById("bft-main").textContent="Bestanden"; document.getElementById("bft-sub").textContent="Alle Mindestleistungen erfüllt.";
+document.getElementById("bft-pts").textContent=Math.round(avg); document.getElementById("bft-note").textContent=note.toFixed(2).replace(".",","); document.getElementById("bft-word").textContent=bftGrade(avg).t;
+}
+function renderCooper(){
+var age=getAge(), dist=parseNum(document.getElementById("cooper-dist").value);
+document.getElementById("cooper-hint").textContent = cooperMode==="pft" ? "in 12 Minuten · Bahn (Feld)" : "in 12 Minuten";
+var st=document.getElementById("cooper-status"); st.classList.remove("pass","fail-status");
+var noteEl=document.getElementById("cooper-note");
+var catEl=document.getElementById("cooper-cat"), catSub=document.getElementById("cooper-catsub");
+var vo2El=document.getElementById("cooper-vo2"), k1=document.getElementById("cooper-k1");
+if(isNaN(age)||isNaN(dist)||dist<=0){
+document.getElementById("cooper-main").textContent="Distanz eingeben";
+document.getElementById("cooper-sub").textContent="Alter, Geschlecht und Distanz erforderlich.";
+catEl.textContent="—"; catEl.style.color=cssv("--ink"); catEl.style.fontSize="27px"; catSub.innerHTML="&nbsp;"; vo2El.textContent="—";
+noteEl.textContent=""; return;
+}
+var vo2=(dist-504.9)/44.73; if(vo2<0) vo2=0;
+vo2El.textContent=vo2.toFixed(1).replace(".",",");
+if(cooperMode==="pft"){
+k1.textContent="PFT-Punkte";
+var pa= age<25?0 : age<30?1 : age<35?2 : 3;
+var over39 = age>39;
+var tbl=(sex==="w")?D.PFT_W:D.PFT_M;
+var row=tbl[pa]; var pts=0;
+for(var p=6;p>=1;p--){ if(dist>=row[6-p]){ pts=p; break; } }
+st.classList.add(pts>=1?"pass":"fail-status");
+document.getElementById("cooper-main").textContent= pts>=1 ? (pts+" von 6 Punkten") : "0 Punkte";
+document.getElementById("cooper-sub").textContent= pts>=1 ? "Historischer Bundeswehr-PFT-Maßstab." : "Unter der niedrigsten PFT-Wertungsstufe.";
+catEl.textContent=pts+" / 6"; catEl.style.color=cssv(pts>=5?"--g1":pts>=3?"--g2":pts>=1?"--am":"--rd"); catEl.style.fontSize="27px";
+catSub.textContent="PFT-Bewertung";
+noteEl.innerHTML='<b>Historisch – nicht mehr aktiv.</b> Der PFT wurde 2010 durch den BFT abgelöst; der aktuelle BFT enthält keinen Cooper-Test mehr. Werte aus der PFT-Vorlage (ZDv 3/10, Stand 2006), ohne Gewähr.' + (over39 ? ' <b>Hinweis:</b> Für Alter über 39 liegen keine PFT-Cooper-Daten vor – bewertet nach Gruppe 35–39.' : '');
+} else {
+k1.textContent="Note";
+var ai=idxOf(age, D.COOPER_AGES_M);
+if(ai<0){
+st.classList.add("fail-status");
+document.getElementById("cooper-main").textContent="Alter außerhalb der Tabelle";
+document.getElementById("cooper-sub").textContent="Die Cooper-Norm deckt 13 Jahre und älter ab.";
+catEl.textContent="—"; catEl.style.color=cssv("--ink"); catEl.style.fontSize="27px"; catSub.innerHTML="&nbsp;";
+noteEl.textContent=""; return;
+}
+var thr=(sex==="w")?D.COOPER_W[ai]:D.COOPER_M[ai];
+var catI; if(dist>thr[0]) catI=0; else if(dist>=thr[1]) catI=1; else if(dist>=thr[2]) catI=2; else if(dist>=thr[3]) catI=3; else catI=4;
+var cat=D.COOPER_CATS[catI], note=catI+1;
+st.classList.add(catI<=2?"pass":catI===4?"fail-status":"");
+document.getElementById("cooper-main").textContent="Note "+note+" — "+cat.t;
+document.getElementById("cooper-sub").textContent="Internationale Cooper-Norm (1968), Alter "+(D.COOPER_AGES_M[ai][1]>150?"50+":D.COOPER_AGES_M[ai][0]+"–"+D.COOPER_AGES_M[ai][1])+".";
+catEl.textContent=note; catEl.style.color=cssv(cat.c); catEl.style.fontSize="27px"; catSub.textContent=cat.t;
+noteEl.innerHTML='<b>Note:</b> abgeleitet aus den fünf Cooper-Stufen (1 = Sehr&nbsp;gut … 5 = Schwach) auf Basis der altersgestaffelten Norm 1968 — es gibt keine amtliche Cooper-Notenformel. VO₂max nach (Distanz − 504,9) / 44,73, eine Schätzung.';
+}
+}
+window.__BWLOGIC1 = {renderBFT:renderBFT, renderCooper:renderCooper, setSex:function(v){sex=v;}, getSex:function(){return sex;}, setMode:function(v){cooperMode=v;}, parseNum:parseNum, t2s:t2s, fmtT:fmtT, idxOf:idxOf, cssv:cssv, getAge:getAge};
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var D = window.__BWDATA, L = window.__BWLOGIC1;
+var DSA = D.DSA, DSA_AGES = D.DSA_AGES;
+var GROUPS = ["ausdauer","kraft","schnell","koord"];
+function findDisc(grpKey, id){
+var arr = DSA[grpKey].disc;
+for(var i=0;i<arr.length;i++){ if(arr[i].id===id) return arr[i]; }
+return arr[0];
+}
+function inputHtml(disc){
+var h='<div class="dsa-in"><span class="dhint">'+disc.note+'</span>';
+if(disc.type==="time") h+='<input type="text" class="dval min-in time" inputmode="numeric" placeholder="0" aria-label="Minuten"><span class="colon">:</span><input type="text" class="dval sec-in time" inputmode="numeric" placeholder="00" aria-label="Sekunden"><span class="unit">MIN</span>';
+else if(disc.type==="sec") h+='<input type="text" class="dval" inputmode="decimal" placeholder="0,0" aria-label="Sekunden"><span class="unit">SEK</span>';
+else h+='<input type="text" class="dval" inputmode="decimal" placeholder="0,00" aria-label="Meter"><span class="unit">METER</span>';
+return h+'</div>';
+}
+function buildGroups(){
+var html="";
+GROUPS.forEach(function(gk,i){
+var g=DSA[gk];
+var opts=g.disc.map(function(d){ return '<option value="'+d.id+'">'+d.name+'</option>'; }).join("");
+html+='<div class="dsa-grp" data-grp="'+gk+'">'+
+'<div class="dsa-gl"><span class="gtag">'+(i+1)+' · '+g.label+'</span><span class="gres" style="display:none"></span></div>'+
+'<select class="dsa-sel" aria-label="'+g.label+' Disziplin">'+opts+'</select>'+
+'<div class="dsa-inwrap">'+inputHtml(g.disc[0])+'</div>'+
+'</div>';
+});
+document.getElementById("dsa-groups").innerHTML=html;
+}
+function evalDisc(disc, aIdx, raw){
+var s=L.getSex(), row=disc[s][aIdx], b,si,g;
+if(disc.type==="time"){ b=L.t2s(row[0]); si=L.t2s(row[1]); g=L.t2s(row[2]); }
+else { b=row[0]; si=row[1]; g=row[2]; }
+if(disc.type==="dist"){ if(raw>=g) return 3; if(raw>=si) return 2; if(raw>=b) return 1; return 0; }
+if(raw<=g) return 3; if(raw<=si) return 2; if(raw<=b) return 1; return 0;
+}
+var STUFEN=[{t:"—",c:"--ink-mute",bg:false},{t:"Bronze",c:"--bronze",bg:true},{t:"Silber",c:"--silber",bg:true},{t:"Gold",c:"--gold",bg:true}];
+function rawFromGroup(grpEl, disc){
+if(disc.type==="time"){
+var mi=grpEl.querySelector(".min-in"), se=grpEl.querySelector(".sec-in");
+var m=L.parseNum(mi.value), s=L.parseNum(se.value);
+if(isNaN(m)&&isNaN(s)) return NaN;
+return (isNaN(m)?0:m)*60+(isNaN(s)?0:s);
+}
+return L.parseNum(grpEl.querySelector(".dval").value);
+}
+function renderDSA(){
+var age=L.getAge(), aIdx=L.idxOf(age, DSA_AGES);
+var grpEls=document.querySelectorAll(".dsa-grp");
+var ageOk=(!isNaN(age) && aIdx>=0);
+var total=0, chosen=0, zeroGroup=null;
+grpEls.forEach(function(gEl){
+var gk=gEl.dataset.grp, disc=findDisc(gk, gEl.querySelector(".dsa-sel").value);
+var resTag=gEl.querySelector(".gres");
+var raw=rawFromGroup(gEl, disc);
+if(!ageOk || isNaN(raw)){ resTag.style.display="none"; return; }
+var pts=evalDisc(disc, aIdx, raw), st=STUFEN[pts];
+chosen++; total+=pts;
+if(pts===0 && !zeroGroup) zeroGroup=DSA[gk].label;
+resTag.style.display="inline-block"; resTag.textContent=st.t.toUpperCase();
+if(st.bg){ resTag.style.background=L.cssv(st.c); resTag.style.color="#15180F"; }
+else { resTag.style.background="transparent"; resTag.style.color=L.cssv("--ink-mute"); resTag.textContent="—"; }
+});
+var status=document.getElementById("dsa-status"); status.classList.remove("pass","fail-status");
+var ptsEl=document.getElementById("dsa-pts"), medalEl=document.getElementById("dsa-medal"), medalSub=document.getElementById("dsa-medalsub");
+var mainEl=document.getElementById("dsa-main"), subEl=document.getElementById("dsa-sub");
+var swim=document.getElementById("dsa-swim").checked;
+if(!ageOk){ mainEl.textContent="Alter 18–54 erforderlich"; subEl.textContent="Der Rechner deckt Erwachsene von 18 bis 54 Jahren ab."; ptsEl.textContent="—"; medalEl.textContent="—"; medalEl.style.color=L.cssv("--ink"); medalSub.innerHTML="&nbsp;"; return; }
+if(chosen<4){ mainEl.textContent="Disziplinen ausfüllen"; subEl.textContent="Aus jeder der vier Gruppen eine Leistung eintragen."; ptsEl.textContent=chosen>0?total:"—"; medalEl.textContent="—"; medalEl.style.color=L.cssv("--ink"); medalSub.innerHTML="&nbsp;"; return; }
+ptsEl.textContent=total;
+if(zeroGroup){ status.classList.add("fail-status"); mainEl.textContent="Abzeichen nicht erreicht"; subEl.textContent="In der Gruppe "+zeroGroup+" wurde nicht einmal Bronze erreicht."; medalEl.textContent="—"; medalEl.style.color=L.cssv("--rd"); medalSub.textContent="Bronze in allen 4 nötig"; return; }
+var medal, mc; if(total>=11){ medal="Gold"; mc="--gold"; } else if(total>=8){ medal="Silber"; mc="--silber"; } else { medal="Bronze"; mc="--bronze"; }
+medalEl.textContent=medal; medalEl.style.color=L.cssv(mc); medalSub.textContent=total+" Punkte";
+if(!swim){ status.classList.add("fail-status"); mainEl.textContent="Schwimmnachweis fehlt"; subEl.textContent="Leistung reicht für "+medal+" — der Schwimmnachweis ist Pflicht für die Verleihung."; return; }
+status.classList.add("pass"); mainEl.textContent=medal+" erreicht"; subEl.textContent="Alle vier Gruppen mindestens Bronze, Schwimmnachweis vorhanden.";
+}
+function renderAll(){ L.renderBFT(); L.renderCooper(); renderDSA(); }
+buildGroups();
+document.querySelectorAll(".tab").forEach(function(btn){
+btn.addEventListener("click", function(){
+var t=btn.dataset.tab;
+document.querySelectorAll(".tab").forEach(function(b){ var on=b===btn; b.classList.toggle("on",on); b.setAttribute("aria-selected",on?"true":"false"); });
+document.querySelectorAll(".mod").forEach(function(m){ m.classList.remove("on"); });
+document.getElementById("mod-"+t).classList.add("on");
+});
+});
+document.querySelectorAll(".person .seg button").forEach(function(btn){
+btn.addEventListener("click", function(){
+L.setSex(btn.dataset.sex);
+document.querySelectorAll(".person .seg button").forEach(function(b){ var on=b===btn; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on?"true":"false"); });
+renderAll();
+});
+});
+document.querySelectorAll("#cooper-mode button").forEach(function(btn){
+btn.addEventListener("click", function(){
+L.setMode(btn.dataset.mode);
+document.querySelectorAll("#cooper-mode button").forEach(function(b){ b.classList.toggle("on",b===btn); });
+renderAll();
+});
+});
+document.getElementById("dsa-groups").addEventListener("change", function(e){
+var sel=e.target.closest(".dsa-sel"); if(!sel) return;
+var gEl=sel.closest(".dsa-grp"), gk=gEl.dataset.grp;
+gEl.querySelector(".dsa-inwrap").innerHTML=inputHtml(findDisc(gk, sel.value));
+renderAll();
+});
+document.addEventListener("input", renderAll);
+document.getElementById("dsa-swim").addEventListener("change", renderAll);
+document.getElementById("reset").addEventListener("click", function(){
+document.querySelectorAll("input[type=text]").forEach(function(i){ i.value=""; });
+document.getElementById("dsa-swim").checked=false;
+document.querySelectorAll(".dsa-sel").forEach(function(s){ s.selectedIndex=0; });
+GROUPS.forEach(function(gk){ var gEl=document.querySelector('.dsa-grp[data-grp="'+gk+'"]'); gEl.querySelector(".dsa-inwrap").innerHTML=inputHtml(DSA[gk].disc[0]); });
+L.setSex("m");
+document.querySelectorAll(".person .seg button").forEach(function(b){ var on=b.dataset.sex==="m"; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on?"true":"false"); });
+L.setMode("intl");
+document.querySelectorAll("#cooper-mode button").forEach(function(b){ b.classList.toggle("on",b.dataset.mode==="intl"); });
+renderAll();
+});
+document.getElementById("foot-note").innerHTML='<b>Ohne Gewähr, keine amtliche Auswertung.</b> BFT nach den offiziellen Formeln (ZDv A1-224/0-1). DSA-Werte nach DOSB-Leistungskatalog (Erwachsene 18–54) — verbindlich ist die aktuelle DOSB-Tabelle auf deutsches-sportabzeichen.de. Cooper: internationale Norm bzw. historischer Bundeswehr-PFT.';
+renderAll();
+})();
+</script>
+</body>
+</html>
